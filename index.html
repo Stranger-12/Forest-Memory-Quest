@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Memory Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CHARACTER -->
+<div class="character">
+  <div id="bubble">Ready to play?</div>
+  <div class="avatar">🧙‍♂️</div>
+</div>
+
+<!-- WIN / LOSE EFFECT -->
+<div id="winEffect" class="effect hidden">✨ YOU WIN! ✨</div>
+<div id="loseEffect" class="effect hidden">💀 LOSER 💀</div>
+
+<!-- SETTINGS -->
+<button id="settingsBtn" class="settings-btn">⚙</button>
+
+<div id="settingsPanel" class="panel hidden">
+  <h3>Settings</h3>
+
+  <label>
+    <input type="checkbox" id="musicToggle" checked>
+    Music
+  </label>
+
+  <br><br>
+  <button onclick="closeSettings()">Close</button>
+</div>
+
+<!-- MENU -->
+<div id="menu">
+  <h1>🧠 Memory Game</h1>
+  <button id="startBtn">▶ Start Game</button>
+</div>
+
+<!-- GAME -->
+<div id="game" class="hidden">
+
+  <div class="info">
+    <p id="moves">Moves: 0</p>
+    <p id="timer">Time: 0s</p>
+  </div>
+
+  <div class="game-board" id="board"></div>
+
+  <button onclick="restartGame()">🔄 Restart</button>
+
+  <p id="message"></p>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/01/audio_2b8a5c3f7d.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+  overflow: hidden;
+
+  background-image: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470");
+  background-size: cover;
+  background-position: center;
+}
+
+/* DARK OVERLAY */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+}
+
+/* MAIN BOX */
+#menu, #game {
+  width: 90%;
+  max-width: 420px;
+  padding: 25px;
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+  text-align: center;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* TITLE */
+h1 {
+  font-size: 28px;
+  text-shadow: 0 0 10px #4a90e2;
+}
+
+/* BUTTONS */
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #4a90e2, #6dd5ed);
+  color: white;
+
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* INFO */
+.info {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* BOARD */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 70px);
+  gap: 12px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+/* CARDS */
+.card {
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 28px;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.1);
+}
+
+/* SETTINGS */
+.settings-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.panel {
+  position: absolute;
+  top: 60px;
+  right: 15px;
+  background: rgba(0,0,0,0.8);
+  padding: 15px;
+  border-radius: 10px;
+  z-index: 3;
+}
+
+.hidden {
+  display: none;
+}
+
+/* CHARACTER */
+.character {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 3;
+  text-align: center;
+}
+
+.avatar {
+  font-size: 50px;
+}
+
+#bubble {
+  background: white;
+  color: black;
+  padding: 6px 10px;
+  border-radius: 10px;
+  margin-bottom: 5px;
+}
+
+/* WIN / LOSE */
+.effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 50px;
+  z-index: 10;
+  animation: pop 0.6s ease;
+  text-align: center;
+}
+
+@keyframes pop {
+  from { transform: translate(-50%,-50%) scale(0.3); opacity: 0; }
+  to { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+}
